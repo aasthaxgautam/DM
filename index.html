@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coloplast Ireland — Digital Growth Opportunity</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #00497A;
+    --blue-light: #E8F3FA;
+    --blue-mid: #B8D9EE;
+    --accent: #C8402A;
+    --accent-light: #FAF0EE;
+    --text: #1A1A1A;
+    --text-muted: #6B6B6B;
+    --border: #E2E2E2;
+    --bg: #FAFAF8;
+    --white: #FFFFFF;
+    --green: #1A6B45;
+    --green-light: #EAF4EE;
+    --amber: #8B5E00;
+    --amber-light: #FDF4E3;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 48px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* COVER */
+  .cover {
+    margin-bottom: 56px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cover-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 16px;
+  }
+  .cover-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 36px;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 12px;
+    max-width: 600px;
+  }
+  .cover-title em {
+    font-style: italic;
+    color: var(--blue);
+  }
+  .cover-sub {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 24px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .cover-meta span { font-weight: 500; color: var(--text); }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 48px;
+  }
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+
+  /* CALLOUT */
+  .callout {
+    background: var(--blue-light);
+    border-left: 3px solid var(--blue);
+    padding: 16px 20px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 20px;
+  }
+  .callout p {
+    font-size: 13px;
+    color: var(--blue);
+    line-height: 1.7;
+  }
+  .callout strong { font-weight: 500; }
+
+  /* SOCIAL AUDIT TABLE */
+  .audit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .platform-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .platform-card.gap-card {
+    background: var(--accent-light);
+    border-color: #E8C4BC;
+  }
+  .platform-name {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .platform-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .platform-stat:last-child { border-bottom: none; }
+  .stat-label { color: var(--text-muted); }
+  .stat-value { font-weight: 500; color: var(--text); }
+  .stat-value.good { color: var(--green); }
+  .stat-value.weak { color: var(--accent); }
+  .stat-value.gap { color: var(--amber); }
+
+  /* INSIGHT BOX */
+  .insight-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .insight-num {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 28px;
+    color: var(--blue);
+    min-width: 80px;
+    line-height: 1;
+    padding-top: 2px;
+  }
+  .insight-content {}
+  .insight-title {
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+  .insight-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* STRATEGY FRAMEWORK */
+  .framework {
+    background: var(--blue);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+    color: white;
+  }
+  .framework-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 18px;
+    margin-bottom: 6px;
+    color: white;
+  }
+  .framework-sub {
+    font-size: 12px;
+    opacity: 0.7;
+    margin-bottom: 24px;
+  }
+  .framework-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .framework-col {
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .framework-col-title {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 10px;
+  }
+  .framework-col-audience {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .framework-col-desc {
+    font-size: 12px;
+    opacity: 0.75;
+    line-height: 1.6;
+  }
+  .framework-col-channel {
+    margin-top: 10px;
+    font-size: 11px;
+    background: rgba(255,255,255,0.15);
+    padding: 4px 10px;
+    border-radius: 20px;
+    display: inline-block;
+  }
+
+  /* SYSTEM DESIGN */
+  .system-row {
+    display: flex;
+    gap: 0;
+    margin-bottom: 12px;
+    align-items: stretch;
+  }
+  .system-step {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    flex: 1;
+    position: relative;
+  }
+  .system-step + .system-step {
+    margin-left: -1px;
+    border-radius: 0 8px 8px 0;
+  }
+  .system-step:first-child {
+    border-radius: 8px 0 0 8px;
+    background: var(--blue-light);
+    border-color: var(--blue-mid);
+  }
+  .system-arrow {
+    display: flex;
+    align-items: center;
+    padding: 0 4px;
+    color: var(--text-muted);
+    font-size: 16px;
+    z-index: 1;
+  }
+  .step-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .step-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .step-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* CAMPAIGN IDEAS */
+  .idea-row {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .idea-row:last-child { border-bottom: none; }
+  .idea-num {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 24px;
+    color: var(--border);
+    line-height: 1;
+    padding-top: 2px;
+  }
+  .idea-title { font-weight: 500; font-size: 14px; margin-bottom: 4px; }
+  .idea-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .tag {
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-weight: 400;
+  }
+  .tag-blue { background: var(--blue-light); color: var(--blue); }
+  .tag-green { background: var(--green-light); color: var(--green); }
+  .tag-amber { background: var(--amber-light); color: var(--amber); }
+
+  /* BENCHMARK */
+  .benchmark-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .benchmark-table th {
+    text-align: left;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .benchmark-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .benchmark-table tr:last-child td { border-bottom: none; }
+  .benchmark-table tr.highlight td { background: var(--blue-light); }
+
+  /* CLOSING */
+  .closing {
+    background: var(--text);
+    border-radius: 12px;
+    padding: 32px;
+    color: white;
+    margin-top: 48px;
+  }
+  .closing-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: white;
+  }
+  .closing p {
+    font-size: 13px;
+    opacity: 0.75;
+    line-height: 1.8;
+    max-width: 560px;
+  }
+  .closing-name {
+    margin-top: 24px;
+    font-size: 13px;
+    opacity: 0.5;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 40px 0;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .mini-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .mini-card-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .mini-card-value {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 26px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .mini-card-note { font-size: 12px; color: var(--text-muted); }
+
+  @media print {
+    body { padding: 24px; }
+    .section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <p class="cover-eyebrow">Prepared for Astrid Lewillie · Marketing Manager, Coloplast Ireland</p>
+  <h1 class="cover-title">From Visibility Gap to<br><em>Digital Growth Engine</em></h1>
+  <p class="cover-sub">A social media audit, strategic framework, and systems thinking for Coloplast Ireland's Chronic Care digital presence. Prepared ahead of our conversation.</p>
+  <div class="cover-meta">
+    <div>Prepared by <span>Aastha</span></div>
+    <div>Date <span>April 2026</span></div>
+    <div>Role <span>Associate Market Manager, Chronic Care</span></div>
+  </div>
+</div>
+
+
+<!-- SECTION 1: THE CORE OBSERVATION -->
+<div class="section">
+  <p class="section-label">01 · Starting Point</p>
+  <h2 class="section-title">One observation before anything else</h2>
+
+  <div class="callout">
+    <p>Stomas are not like cancer or neurological conditions in terms of public awareness, but they share the same emotional weight. A stoma represents illness, bodily loss, fear and loss of identity. <strong>You cannot normalise what people cannot picture themselves in.</strong> The marketing challenge here is not awareness. It is identity, dignity and psychological safety. Every channel decision flows from that.</p>
+  </div>
+
+  <p style="font-size:13px; color: var(--text-muted); line-height:1.8;">The brands that have successfully shifted culture around conditions carrying this kind of emotional weight, including Macmillan Cancer Support, Sport England's This Girl Can, and Dove Real Beauty, never led with the condition. They led with the person. They found the <em>adjacent emotion</em>, the feeling around the condition, not the condition itself. For cancer it was loneliness. For stomas it is the fear of being seen differently by the people you love. That is the emotional territory. Every campaign, every email, every piece of content should live there first.</p>
+</div>
+
+<hr class="divider">
+
+
+<!-- SECTION 2: SOCIAL AUDIT -->
+<div class="section">
+  <p class="section-label">02 · Social Media Audit</p>
+  <h2 class="section-title">Where Coloplast Ireland stands today</h2>
+
+  <div class="audit-grid">
+    <div class="platform-card">
+      <p class="platform-name">Facebook · Global (Coloplast)</p>
+      <div class="platform-stat"><span class="stat-label">Page likes</span><span class="stat-value good">184,926</span></div>
+      <div class="platform-stat"><span class="stat-label">Currently talking about this</span><span class="stat-value weak">28</span></div>
+      <div class="platform-stat"><span class="stat-label">Engagement signal</span><span class="stat-value weak">Very low relative to reach</span></div>
+      <div class="platform-stat"><span class="stat-label">Content type</span><span class="stat-value">User stories, product, employer brand</span></div>
+      <div class="platform-stat"><span class="stat-label">Ireland-specific page</span><span class="stat-value weak">None found</span></div>
+    </div>
+
+    <div class="platform-card">
+      <p class="platform-name">LinkedIn · Global (Coloplast)</p>
+      <div class="platform-stat"><span class="stat-label">Followers</span><span class="stat-value good">244,226</span></div>
+      <div class="platform-stat"><span class="stat-label">UK and Ireland page</span><span class="stat-value gap">177,000+ followers</span></div>
+      <div class="platform-stat"><span class="stat-label">Content type</span><span class="stat-value">Innovation, employer brand, Impact4</span></div>
+      <div class="platform-stat"><span class="stat-label">HCP engagement</span><span class="stat-value good">Strong. Clinical content performs well.</span></div>
+      <div class="platform-stat"><span class="stat-label">Ireland-local content</span><span class="stat-value weak">Minimal</span></div>
+    </div>
+
+    <div class="platform-card gap-card">
+      <p class="platform-name">Instagram · Coloplast Ireland</p>
+      <div class="platform-stat"><span class="stat-label">Followers</span><span class="stat-value weak">265</span></div>
+      <div class="platform-stat"><span class="stat-label">Posts published</span><span class="stat-value gap">295 posts</span></div>
+      <div class="platform-stat"><span class="stat-label">Engagement</span><span class="stat-value weak">Negligible</span></div>
+      <div class="platform-stat"><span class="stat-label">Follower-to-post ratio</span><span class="stat-value weak">0.9 followers per post. Critical gap.</span></div>
+      <div class="platform-stat"><span class="stat-label">Assessment</span><span class="stat-value weak">295 posts, 265 followers. Content not converting.</span></div>
+    </div>
+
+    <div class="platform-card gap-card">
+      <p class="platform-name">Competitor Benchmark</p>
+      <div class="platform-stat"><span class="stat-label">ConvaTec Ostomy (Facebook US)</span><span class="stat-value good">34,399 likes</span></div>
+      <div class="platform-stat"><span class="stat-label">ConvaTec Global (Facebook)</span><span class="stat-value gap">3,977 likes</span></div>
+      <div class="platform-stat"><span class="stat-label">Hollister · World Ostomy Day</span><span class="stat-value good">Dedicated country pages per market</span></div>
+      <div class="platform-stat"><span class="stat-label">Industry avg. engagement (FB)</span><span class="stat-value">0.15%. Status posts highest at 0.20%.</span></div>
+      <div class="platform-stat"><span class="stat-label">Key gap vs. ConvaTec</span><span class="stat-value weak">No dedicated Ireland patient community</span></div>
+    </div>
+  </div>
+
+  <div class="callout" style="background: var(--amber-light); border-left-color: var(--amber);">
+    <p style="color: var(--amber);"><strong>The core gap:</strong> Coloplast is the global market leader, number one in ostomy care, but has no dedicated Ireland-facing social presence for patients. ConvaTec runs dedicated patient Facebook communities per market. Hollister activates local pages for World Ostomy Day. Coloplast Ireland's Instagram has 295 posts and only 265 followers. Less than one follower gained per post published. The brand equity exists globally. It is not landing locally.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+
+<!-- SECTION 3: THE STRATEGIC FRAMEWORK -->
+<div class="section">
+  <p class="section-label">03 · Strategic Framework</p>
+  <h2 class="section-title">Three audiences. Three completely different jobs.</h2>
+
+  <div class="framework">
+    <h3 class="framework-title">The patient journey is not one audience. It is three.</h3>
+    <p class="framework-sub">Collapsing them into one campaign is why most healthcare marketing underperforms</p>
+    <div class="framework-grid">
+      <div class="framework-col">
+        <p class="framework-col-title">Audience 01</p>
+        <p class="framework-col-audience">Newly diagnosed / pre-surgery</p>
+        <p class="framework-col-desc">In shock. Googling at 2am. Terrified. Marketing job: reassurance and information. Not campaigns. Content, clinical support, search ownership.</p>
+        <span class="framework-col-channel">Search + Email (HubSpot)</span>
+      </div>
+      <div class="framework-col">
+        <p class="framework-col-title">Audience 02</p>
+        <p class="framework-col-audience">Established ostomate (6m+)</p>
+        <p class="framework-col-desc">Adapted. Now wants to reclaim identity across travel, sport, intimacy and work. Marketing job: aspiration and community. Show what is possible.</p>
+        <span class="framework-col-channel">Facebook + Instagram</span>
+      </div>
+      <div class="framework-col">
+        <p class="framework-col-title">Audience 03</p>
+        <p class="framework-col-audience">HCP · nurses, GPs, pharmacists</p>
+        <p class="framework-col-desc">Do not need emotional campaigns. Need clinical confidence and easy tools. This is a B2B content problem, not a consumer marketing problem.</p>
+        <span class="framework-col-channel">LinkedIn + Email</span>
+      </div>
+    </div>
+  </div>
+
+  <p style="font-size:13px; color:var(--text-muted); line-height:1.8;">The key insight from brands like Macmillan and Dove: emotion before image, identity before product, sequence before scale. For Coloplast Ireland specifically, the bravest campaigns never mention the stoma at all. They show an Irish woman at her daughter's wedding. A man running the Dublin Marathon. A grandfather at a GAA match. The audience who knows, knows. The audience who does not, learns by osmosis.</p>
+</div>
+
+<hr class="divider">
+
+
+<!-- SECTION 4: THE SYSTEM -->
+<div class="section">
+  <p class="section-label">04 · Systems Thinking</p>
+  <h2 class="section-title">Not a campaign. A marketing system built in HubSpot.</h2>
+
+  <div class="callout">
+    <p><strong>A campaign runs for 6 weeks and disappears. A system compounds over time.</strong> For a lean Ireland team, the priority is infrastructure that makes every campaign smarter. Automated, measurable, and triggered by patient behaviour rather than calendar dates.</p>
+  </div>
+
+  <!-- Flow 1 -->
+  <p style="font-size:12px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted); margin-bottom:10px;">System 01 · New patient onboarding sequence</p>
+  <div style="display:flex; gap:6px; align-items:stretch; margin-bottom:20px; flex-wrap:wrap;">
+    <div class="system-step" style="flex:1; min-width:120px;">
+      <p class="step-label">Trigger</p>
+      <p class="step-title">Stoma nurse referral or product sample request</p>
+    </div>
+    <div class="system-arrow">→</div>
+    <div class="system-step" style="flex:1; min-width:120px; background:var(--white);">
+      <p class="step-label">Week 1–2</p>
+      <p class="step-title">Reassurance email series</p>
+      <p class="step-desc">What to expect, skin care tips, nursing service intro</p>
+    </div>
+    <div class="system-arrow">→</div>
+    <div class="system-step" style="flex:1; min-width:120px; background:var(--white);">
+      <p class="step-label">Week 4–8</p>
+      <p class="step-title">Lifestyle re-engagement</p>
+      <p class="step-desc">Travel, sport, intimacy content — reclaiming identity</p>
+    </div>
+    <div class="system-arrow">→</div>
+    <div class="system-step" style="flex:1; min-width:120px; background:var(--white);">
+      <p class="step-label">Ongoing</p>
+      <p class="step-title">Community invite + product check-in</p>
+      <p class="step-desc">Heylo, SenSura Mio updates, events</p>
+    </div>
+  </div>
+
+  <!-- Flow 2 -->
+  <p style="font-size:12px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted); margin-bottom:10px;">System 02 · HCP engagement sequence</p>
+  <div style="display:flex; gap:6px; align-items:stretch; margin-bottom:20px; flex-wrap:wrap;">
+    <div class="system-step" style="flex:1; min-width:120px;">
+      <p class="step-label">Trigger</p>
+      <p class="step-title">Pharmacist / GP attends webinar or requests material</p>
+    </div>
+    <div class="system-arrow">→</div>
+    <div class="system-step" style="flex:1; min-width:120px; background:var(--white);">
+      <p class="step-label">Immediate</p>
+      <p class="step-title">Pharmacy toolkit email</p>
+      <p class="step-desc">Conversation starter guide, FAQ sheet, product samples</p>
+    </div>
+    <div class="system-arrow">→</div>
+    <div class="system-step" style="flex:1; min-width:120px; background:var(--white);">
+      <p class="step-label">Monthly</p>
+      <p class="step-title">Clinical newsletter</p>
+      <p class="step-desc">New evidence, product updates, masterclass invites</p>
+    </div>
+    <div class="system-arrow">→</div>
+    <div class="system-step" style="flex:1; min-width:120px; background:var(--white);">
+      <p class="step-label">Seasonal</p>
+      <p class="step-title">Event activation</p>
+      <p class="step-desc">Ostomy Awareness Day content, bowel care masterclass</p>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="mini-card">
+      <p class="mini-card-label">KPIs to track · patient sequence</p>
+      <p style="font-size:13px; color:var(--text); line-height:1.8; margin-top:4px;">Email open rate per journey stage · Click-through on lifestyle content · Coloplast Care enrolment rate · Product sample-to-purchase conversion</p>
+    </div>
+    <div class="mini-card">
+      <p class="mini-card-label">KPIs to track · HCP sequence</p>
+      <p style="font-size:13px; color:var(--text); line-height:1.8; margin-top:4px;">Webinar attendance · Toolkit download rate · LinkedIn content engagement · Referral patterns from pharmacy partners</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+
+<!-- SECTION 5: THREE IDEAS -->
+<div class="section">
+  <p class="section-label">05 · Where to Start</p>
+  <h2 class="section-title">Three ideas sized for a lean Ireland team</h2>
+
+  <div style="background:var(--white); border:1px solid var(--border); border-radius:12px; padding:20px 24px;">
+    <div class="idea-row">
+      <p class="idea-num">01</p>
+      <div>
+        <p class="idea-title">The iceberg campaign · "Just living"</p>
+        <p style="font-size:13px; color:var(--text-muted); line-height:1.6;">A social series showing Irish people living fully. Dublin Marathon, Croke Park, a wedding, a beach holiday. Never mention the stoma. Let identity lead and condition follow. Timed to Ostomy Awareness Day in October. Distributed via Facebook and Instagram. The audience who knows, knows.</p>
+        <div class="idea-tags">
+          <span class="tag tag-blue">Facebook + Instagram</span>
+          <span class="tag tag-green">October activation</span>
+          <span class="tag tag-amber">Low cost, high impact</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="idea-row">
+      <p class="idea-num">02</p>
+      <div>
+        <p class="idea-title">Own the 2am search moment</p>
+        <p style="font-size:13px; color:var(--text-muted); line-height:1.6;">When someone receives a stoma diagnosis in Ireland, they Google. What they find today is clinical NHS pages and fear. Coloplast should own that search moment with empathetic, SEO-optimised content covering topics like what happens after stoma surgery, living with a stoma in Ireland, and stoma care products on the GMS scheme. This drives Coloplast Care enrolment and long-term brand loyalty.</p>
+        <div class="idea-tags">
+          <span class="tag tag-blue">SEO + Content</span>
+          <span class="tag tag-green">Coloplast Care funnel</span>
+          <span class="tag tag-amber">Long-term compounding value</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="idea-row">
+      <p class="idea-num">03</p>
+      <div>
+        <p class="idea-title">Pharmacy confidence programme · Ireland-specific</p>
+        <p style="font-size:13px; color:var(--text-muted); line-height:1.6;">Building on Coloplast Ireland's existing pharmacist webinar work, a lightweight HubSpot-automated toolkit for Irish pharmacists across Boots, McCabes, LloydsPharmacy and independents. Short video, conversation guide, sample request form. Pharmacists are a critical but under-utilised patient touchpoint in Ireland. This is a B2B content play with direct patient impact.</p>
+        <div class="idea-tags">
+          <span class="tag tag-blue">LinkedIn + Email</span>
+          <span class="tag tag-green">HubSpot automated</span>
+          <span class="tag tag-amber">Ireland-specific advantage</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SECTION 6: MARKET CONTEXT -->
+<div class="section">
+  <p class="section-label">06 · Market Context</p>
+  <h2 class="section-title">Why Ireland is a priority market worth investing in</h2>
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:16px;">
+    <div class="mini-card">
+      <p class="mini-card-label">Global ostomy market 2024</p>
+      <p class="mini-card-value">$3.76B</p>
+      <p class="mini-card-note">Growing to $6.45B by 2032 at 5.7% CAGR</p>
+    </div>
+    <div class="mini-card">
+      <p class="mini-card-label">Europe's market share</p>
+      <p class="mini-card-value">47%</p>
+      <p class="mini-card-note">Largest region globally. Ireland in high-prevalence cluster.</p>
+    </div>
+    <div class="mini-card">
+      <p class="mini-card-label">Coloplast Impact4 target</p>
+      <p class="mini-card-value">7-8%</p>
+      <p class="mini-card-note">Organic CAGR to 2030. Marketing is central to delivery.</p>
+    </div>
+  </div>
+  <p style="font-size:13px; color:var(--text-muted); line-height:1.8;">Ireland sits in a high-prevalence cluster for ostomy conditions alongside UK, Denmark, France and the Netherlands, driven by elevated rates of Crohn's disease, ulcerative colitis and colorectal cancer. Products are available on prescription via the GMS scheme through local pharmacies, making pharmacy a uniquely powerful channel in the Irish market that competitors have not fully activated.</p>
+</div>
+
+
+<!-- CLOSING -->
+<div class="closing">
+  <h3 class="closing-title">Why I put this together</h3>
+  <p>I wanted to come into this conversation having done the work, not just having read the job description. I believe the opportunity for Coloplast Ireland in digital is genuinely significant and I believe I can contribute to it from day one. I am looking forward to hearing your perspective on what the team is already working on, and where you see the biggest gaps.</p>
+  <p class="closing-name">Aastha · aspiring Associate Market Manager, Coloplast Ireland</p>
+</div>
+
+</body>
+</html>
